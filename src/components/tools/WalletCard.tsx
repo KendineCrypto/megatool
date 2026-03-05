@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, useRef, useCallback } from 'react'
 import html2canvas from 'html2canvas'
+import { useCallback, useRef, useState } from 'react'
 
 interface WalletData {
   address: string
@@ -161,7 +161,7 @@ function ShareableCard({ data }: { data: WalletData }) {
           Active since {date}
         </span>
         <span style={{ fontSize: 11, color: 'rgba(109,208,169,0.55)', fontWeight: 700, fontFamily: '"Space Mono", monospace', letterSpacing: '0.04em' }}>
-          megatool.xyz
+          megaethtool.vercel.com
         </span>
       </div>
     </div>
@@ -218,7 +218,7 @@ export default function WalletCard() {
   }, [address])
 
   const twitterText = data
-    ? `My MegaETH wallet stats 🚀\n\n📊 ${data.txCount.toLocaleString()} transactions\n💸 ${formatBalance(data.balance)} MEGA balance\n⚡ ${data.tokenTransferCount.toLocaleString()} token transfers\n\nCheck yours at megatool.xyz`
+    ? `My MegaETH wallet stats 🚀\n\n📊 ${data.txCount.toLocaleString()} transactions\n💸 ${formatBalance(data.balance)} MEGA balance\n⚡ ${data.tokenTransferCount.toLocaleString()} token transfers\n\nCheck yours at megaethtool.vercel.com`
     : ''
 
   return (
