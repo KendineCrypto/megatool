@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+/* ── MegaETH Brand Kit Colors ─────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Neutrals */
+  --bg:        #19191A;   /* Night sky */
+  --surface:   #1f1f20;
+  --surface2:  #262628;
+  --border:    #2e2e30;
+  --border2:   #3a3a3d;
+
+  /* Text */
+  --text:      #ECE8E8;   /* Moon white */
+  --text-dim:  #DFD9D9;   /* Full Moon */
+  --text-muted:#8a8484;
+
+  /* Accent palette */
+  --teal:      #6DD0A9;   /* primary CTA */
+  --teal-light:#90D79F;
+  --teal-glow: rgba(109, 208, 169, 0.15);
+  --peach:     #F5AF94;
+  --pink:      #FF8AA8;
+  --pink-soft: #F786C6;
+  --blue:      #7EAAD4;
+  --blue-soft: #70BAD2;
+
+  /* Legacy alias so old components still work */
+  --green:      var(--teal);
+  --green-dim:  var(--teal-light);
+  --green-glow: var(--teal-glow);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Helvetica Neue", Helvetica, -apple-system, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Wudoo Mono fallback — used for mono/technical text */
+.font-mono, code, .mono {
+  font-family: "Wudoo Mono", "Space Mono", "IBM Plex Mono", "Courier New", monospace;
+}
+
+/* ── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4a4a4e; }
+
+/* ── Glow & effects ────────────────────────────────── */
+.glow-teal {
+  box-shadow: 0 0 24px var(--teal-glow), 0 0 48px rgba(109,208,169,0.04);
+}
+.text-glow {
+  text-shadow: 0 0 24px rgba(109, 208, 169, 0.45);
+}
+
+/* ── Card ──────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.card-hover { transition: border-color 0.2s, box-shadow 0.2s; }
+.card-hover:hover {
+  border-color: rgba(109, 208, 169, 0.25);
+  box-shadow: 0 0 20px rgba(109, 208, 169, 0.07);
+}
+
+/* ── Inputs ────────────────────────────────────────── */
+.input-mega {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+.input-mega:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(109, 208, 169, 0.12);
+}
+.input-mega::placeholder { color: var(--text-muted); }
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn-primary {
+  background: var(--teal);
+  color: #19191A;
+  font-weight: 700;
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-dim);
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn-secondary:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: rgba(109, 208, 169, 0.05);
+}
+
+/* ── Stat box ──────────────────────────────────────── */
+.stat-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+/* ── Animations ────────────────────────────────────── */
+@keyframes pulse-teal {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+.pulse-green { animation: pulse-teal 2s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--surface2) 50%,
+    var(--surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 8px;
+}
+
+/* ── Noise texture overlay (subtle brand texture) ──── */
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
 }
